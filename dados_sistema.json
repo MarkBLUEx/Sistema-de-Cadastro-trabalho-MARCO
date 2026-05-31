@@ -1,0 +1,25 @@
+{
+    "alunos": [
+        {
+            "id": 1,
+            "nome": "Marco",
+            "idade": 21,
+            "email": "202408147678@alunos.estacio.br"
+        }
+    ],
+    "disciplinas": [
+        {
+            "id": 1,
+            "nome_disciplina": "Desenvolvimento Rápido de Aplicações em Python",
+            "carga_horaria": "80h"
+        }
+    ],
+    "notas": [
+        {
+            "id": 1,
+            "id_aluno": 1,
+            "id_disciplina": 1,
+            "nota": 10.0
+        }
+    ]
+}
