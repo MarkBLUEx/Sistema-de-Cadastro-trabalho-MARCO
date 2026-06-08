@@ -240,3 +240,31 @@ def excluir_nota(id_nota):
 
     conexao.commit()
     conexao.close()
+
+def listar_relatorio_completo():
+
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+    SELECT
+
+        alunos.id,
+        alunos.nome,
+        disciplinas.nome_disciplina,
+        notas.nota
+
+    FROM notas
+
+    INNER JOIN alunos
+        ON notas.id_aluno = alunos.id
+
+    INNER JOIN disciplinas
+        ON notas.id_disciplina = disciplinas.id
+    """)
+
+    dados = cursor.fetchall()
+
+    conexao.close()
+
+    return dados

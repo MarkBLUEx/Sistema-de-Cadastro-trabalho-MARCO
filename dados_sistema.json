@@ -5,6 +5,12 @@
             "nome": "Marco",
             "idade": 21,
             "email": "202408147678@alunos.estacio.br"
+        },
+        {
+            "id": 3,
+            "nome": "Daniel",
+            "idade": 27,
+            "email": "daniel@gmail.com"
         }
     ],
     "disciplinas": [
@@ -12,6 +18,11 @@
             "id": 1,
             "nome_disciplina": "Desenvolvimento Rápido de Aplicações em Python",
             "carga_horaria": "80h"
+        },
+        {
+            "id": 2,
+            "nome_disciplina": "Teste",
+            "carga_horaria": "15h"
         }
     ],
     "notas": [
@@ -20,6 +31,12 @@
             "id_aluno": 1,
             "id_disciplina": 1,
             "nota": 10.0
+        },
+        {
+            "id": 2,
+            "id_aluno": 3,
+            "id_disciplina": 2,
+            "nota": 7.0
         }
     ]
 }

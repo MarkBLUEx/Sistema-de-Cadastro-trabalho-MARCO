@@ -28,6 +28,7 @@ notebook.pack(
 aba_alunos = tk.Frame(notebook)
 aba_disciplinas = tk.Frame(notebook)
 aba_notas = tk.Frame(notebook)
+aba_relatorio = tk.Frame(notebook)
 
 notebook.add(
     aba_alunos,
@@ -42,6 +43,11 @@ notebook.add(
 notebook.add(
     aba_notas,
     text="Notas"
+)
+
+notebook.add(
+    aba_relatorio,
+    text="Relatório Geral"
 )
 
 #--------------- (FUNÇÕES)
@@ -348,6 +354,7 @@ def cadastrar_nota_interface():
     exportar_dados_json(False)
     atualizar_lista_notas()
     limpar_campos_nota()
+    atualizar_relatorio()
 
 def selecionar_nota(event):
 
@@ -394,6 +401,7 @@ def editar_nota():
     exportar_dados_json(False)
     atualizar_lista_notas()
     limpar_campos_nota()
+    atualizar_relatorio()
 
 def excluir_nota_interface():
 
@@ -417,6 +425,7 @@ def excluir_nota_interface():
     exportar_dados_json(False)
     atualizar_lista_notas()
     limpar_campos_nota()
+    atualizar_relatorio()
 
 def limpar_campos_nota():
 
@@ -541,6 +550,21 @@ if (
     atualizar_lista()
     atualizar_lista_disciplinas()
     atualizar_lista_notas()
+
+def atualizar_relatorio():
+
+    for item in tabela_relatorio.get_children():
+        tabela_relatorio.delete(item)
+
+    dados = listar_relatorio_completo()
+
+    for linha in dados:
+
+        tabela_relatorio.insert(
+            "",
+            tk.END,
+            values=linha
+        )
 
 #------------------------------- Aba Alunos 
 
@@ -848,6 +872,47 @@ tabela_notas.bind(
     selecionar_nota
 )
 
+#------------------------------- Aba Relatório
+
+aba_relatorio.grid_columnconfigure(
+    0,
+    weight=1
+)
+
+colunas_relatorio = (
+    "ID Aluno",
+    "Aluno",
+    "Disciplina",
+    "Nota"
+)
+
+tabela_relatorio = ttk.Treeview(
+    aba_relatorio,
+    columns=colunas_relatorio,
+    show="headings",
+    height=20
+)
+
+for coluna in colunas_relatorio:
+
+    tabela_relatorio.heading(
+        coluna,
+        text=coluna
+    )
+
+    tabela_relatorio.column(
+        coluna,
+        width=200,
+        anchor="center"
+    )
+
+tabela_relatorio.pack(
+    fill="both",
+    expand=True,
+    padx=20,
+    pady=20
+)
+
 #-------------------------------
 
 frame_botoes_globais = tk.Frame(janela)
@@ -868,5 +933,6 @@ btn_exportar.pack()
 atualizar_lista()
 atualizar_lista_disciplinas()
 atualizar_lista_notas()
+atualizar_relatorio()
 
 janela.mainloop()
